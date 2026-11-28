@@ -1035,7 +1035,7 @@ footer b{color:#fff}
     <input type="hidden" name="_template" value="table">
     <input type="hidden" name="_next" id="pqrNext" value="https://maochoa8a.github.io/Observatorio-tierra-gratav1/?pqr=ok#/pqr">
     <input type="hidden" name="Radicado" id="pqrRad">
-    <input type="hidden" name="Fecha de envío" id="pqrFecha">
+    <input type="hidden" name="Fecha_envio" id="pqrFecha">
     <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
     <fieldset class="pqr-tipo"><legend>Tipo de solicitud *</legend>
@@ -1050,14 +1050,14 @@ footer b{color:#fff}
      <label>Sector *<select name="Sector" required><option value="">Seleccione</option><option>Sector 1</option><option>Sector 2</option><option>Sector 3</option><option>Sector 4</option><option>Sector 5</option><option>Sector 6</option><option>No sabe</option></select></label>
     </div>
     <div class="pqr-row">
-     <label>Teléfono o celular *<input type="tel" name="Teléfono" required pattern="[0-9 +()-]{7,20}" autocomplete="tel"></label>
+     <label>Teléfono o celular *<input type="tel" name="Telefono" required pattern="[0-9 +()-]{7,20}" autocomplete="tel"></label>
      <label><span>Correo electrónico <small>(opcional)</small></span><input type="email" name="email" autocomplete="email"></label>
     </div>
     <label>Asunto *<select name="Asunto" required><option value="">Seleccione</option><option>Calidad del agua</option><option>Falta de agua o interrupción del servicio</option><option>Fuga o daño en la red</option><option>Facturación o cobro</option><option>Alcantarillado</option><option>Atención al usuario</option><option>Otro</option></select></label>
-    <label>Descripción *<textarea name="Descripción" required rows="5" maxlength="2000" placeholder="Describa qué ocurre, desde cuándo y el lugar exacto."></textarea></label>
+    <label>Descripción *<textarea name="Descripcion" required rows="5" maxlength="2000" placeholder="Describa qué ocurre, desde cuándo y el lugar exacto."></textarea></label>
     <label><span>Archivo de soporte <small>(opcional · foto, PDF o Word · máx. 5 MB)</small></span><input type="file" name="attachment" id="pqrFile" accept="image/*,.pdf,.doc,.docx"></label>
     <p class="pqr-err" id="pqrErr" hidden></p>
-    <label class="pqr-check"><input type="checkbox" name="Autorización de datos" value="Sí autoriza" required><span>Autorizo a ASUAVETG el tratamiento de mis datos personales para gestionar esta solicitud, según la Ley 1581 de 2012. *</span></label>
+    <label class="pqr-check"><input type="checkbox" name="Autorizacion_datos" value="Sí autoriza" required><span>Autorizo a ASUAVETG el tratamiento de mis datos personales para gestionar esta solicitud, según la Ley 1581 de 2012. *</span></label>
     <button class="btn" type="submit" id="pqrBtn">Enviar solicitud</button>
     <p class="note" style="margin:0">Los campos con * son obligatorios. Al enviar, el sistema puede pedirle una verificación para evitar mensajes automáticos.</p>
    </form>
