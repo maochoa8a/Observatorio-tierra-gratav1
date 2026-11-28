@@ -271,6 +271,37 @@ footer b{color:#fff}
 .pbi-vis h4{margin:0 0 6px;font-size:.92rem;color:var(--deep)}
 .gauge-w{text-align:center}.gsvg{width:100%;max-width:320px}
 #gArc{transition:stroke-dasharray 1.4s ease}
+/* PQR */
+.pqr-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.pqr-grid{grid-template-columns:1fr}}
+.pqr-form{display:flex;flex-direction:column;gap:14px}
+.pqr-form label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.9rem}
+.pqr-form label small{font-weight:400;color:var(--muted)}
+.pqr-form input[type=text],.pqr-form input[type=tel],.pqr-form input[type=email],.pqr-form select,.pqr-form textarea,.pqr-form input[type=file]{font-family:inherit;font-size:.95rem;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;width:100%;box-sizing:border-box}
+.pqr-form textarea{resize:vertical}
+.pqr-form :focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.pqr-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.pqr-row{grid-template-columns:1fr}}
+.pqr-tipo{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:600px){.pqr-tipo{grid-template-columns:1fr 1fr}}
+.pqr-tipo legend{font-weight:600;font-size:.9rem;margin-bottom:6px}
+.pqr-tipo label{position:relative}
+.pqr-tipo input{position:absolute;opacity:0}
+.pqr-tipo span{display:block;text-align:center;padding:12px 6px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-weight:600}
+.pqr-tipo input:checked+span{background:var(--deep);color:#fff;border-color:var(--deep)}
+.pqr-tipo input:focus-visible+span{outline:2px solid var(--teal)}
+.pqr-form label.pqr-check{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;font-size:.85rem}
+.pqr-check input{margin-top:3px;width:18px;height:18px;flex:none}
+.pqr-err{color:#b42318;background:#fdecea;border-radius:10px;padding:8px 12px;margin:0;font-size:.85rem}
+.pqr-form button[type=submit]{background:var(--deep);color:#fff;border:0;justify-content:center;padding:14px;font-size:1rem;cursor:pointer}
+.pqr-form button[type=submit]:hover{background:var(--teal)}
+.pqr-form button[type=submit]:disabled{opacity:.7;cursor:wait}
+.pqr-side{display:flex;flex-direction:column;gap:18px}
+.pqr-steps{margin:0 0 10px;padding-left:20px;line-height:1.6}
+.pqr-ok{display:flex;gap:12px;align-items:flex-start;background:#e8f6ec;border:1px solid #b7e1c3;border-radius:16px;padding:14px 18px;margin-bottom:18px}
+.pqr-ok[hidden],.pqr-err[hidden]{display:none}
+.pqr-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:40px;padding:20px 24px;border-radius:20px;background:linear-gradient(140deg,#c2410c,#7c2d12);color:#fff}
+.pqr-cta h3{margin:0 0 4px;color:#fff}.pqr-cta p{margin:0;color:#ffe4d6}
 </style>
 </head>
 <body class="is-hub">
@@ -319,6 +350,7 @@ footer b{color:#fff}
   </div>
   <div class="wrap">
     <div id="salasGrid" style="scroll-margin-top:80px"></div>
+    <div class="pqr-cta"><div><h3>¿Tiene una petición, queja o reclamo?</h3><p>Radique su solicitud en línea y adjunte fotos o documentos de soporte.</p></div><button class="btn lime" onclick="go('pqr')">Radicar PQR →</button></div>
     <h2 style="margin-top:46px">¿Por dónde empezar?</h2>
     <p class="lead">El observatorio sirve a públicos distintos. Elija su perfil y le sugerimos una ruta.</p>
     <div class="who">
@@ -986,6 +1018,63 @@ footer b{color:#fff}
   <div class="grid g3" id="glos"></div>
  </div>
 </section>
+<!-- ===================== MÓDULO 10 · PQR ===================== -->
+<section class="view" id="v-pqr" data-title="Atención al usuario: PQR">
+ <div class="wrap">
+  <div class="sala-head"><div class="sala-num" style="background:linear-gradient(140deg,#c2410c,#7c2d12)">10</div>
+   <div><span class="eyebrow">Módulo 10 · Atención al usuario</span><h1>Peticiones, quejas, reclamos y sugerencias</h1>
+   <p>Radique aquí su solicitud sobre el servicio de acueducto y alcantarillado de la vereda Tierra Grata. Puede adjuntar una foto o un documento como soporte.</p></div></div>
+
+  <div class="pqr-ok" id="pqrOk" hidden>
+   <span class="lamp c-ok"></span><div><b>Su solicitud fue enviada.</b><small>Guarde su número de radicado: <b id="pqrOkRad"></b>. La asociación le dará respuesta por el medio de contacto que indicó.</small></div>
+  </div>
+
+  <div class="pqr-grid">
+   <form class="card pqr-form" id="pqrForm" action="https://formsubmit.co/maochoa@ucundinamarca.edu.co" method="POST" enctype="multipart/form-data">
+    <input type="hidden" name="_subject" id="pqrSubject" value="PQR · Observatorio Tierra Grata">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" id="pqrNext" value="https://maochoa8a.github.io/Observatorio-tierra-gratav1/?pqr=ok#/pqr">
+    <input type="hidden" name="Radicado" id="pqrRad">
+    <input type="hidden" name="Fecha de envío" id="pqrFecha">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+    <fieldset class="pqr-tipo"><legend>Tipo de solicitud *</legend>
+     <label><input type="radio" name="Tipo" value="Petición" required><span>📝 Petición</span></label>
+     <label><input type="radio" name="Tipo" value="Queja"><span>⚠️ Queja</span></label>
+     <label><input type="radio" name="Tipo" value="Reclamo"><span>📣 Reclamo</span></label>
+     <label><input type="radio" name="Tipo" value="Sugerencia"><span>💡 Sugerencia</span></label>
+    </fieldset>
+
+    <div class="pqr-row">
+     <label>Nombre completo *<input type="text" name="Nombre" required maxlength="120" autocomplete="name"></label>
+     <label>Sector *<select name="Sector" required><option value="">Seleccione</option><option>Sector 1</option><option>Sector 2</option><option>Sector 3</option><option>Sector 4</option><option>Sector 5</option><option>Sector 6</option><option>No sabe</option></select></label>
+    </div>
+    <div class="pqr-row">
+     <label>Teléfono o celular *<input type="tel" name="Teléfono" required pattern="[0-9 +()-]{7,20}" autocomplete="tel"></label>
+     <label><span>Correo electrónico <small>(opcional)</small></span><input type="email" name="email" autocomplete="email"></label>
+    </div>
+    <label>Asunto *<select name="Asunto" required><option value="">Seleccione</option><option>Calidad del agua</option><option>Falta de agua o interrupción del servicio</option><option>Fuga o daño en la red</option><option>Facturación o cobro</option><option>Alcantarillado</option><option>Atención al usuario</option><option>Otro</option></select></label>
+    <label>Descripción *<textarea name="Descripción" required rows="5" maxlength="2000" placeholder="Describa qué ocurre, desde cuándo y el lugar exacto."></textarea></label>
+    <label><span>Archivo de soporte <small>(opcional · foto, PDF o Word · máx. 5 MB)</small></span><input type="file" name="attachment" id="pqrFile" accept="image/*,.pdf,.doc,.docx"></label>
+    <p class="pqr-err" id="pqrErr" hidden></p>
+    <label class="pqr-check"><input type="checkbox" name="Autorización de datos" value="Sí autoriza" required><span>Autorizo a ASUAVETG el tratamiento de mis datos personales para gestionar esta solicitud, según la Ley 1581 de 2012. *</span></label>
+    <button class="btn" type="submit" id="pqrBtn">Enviar solicitud</button>
+    <p class="note" style="margin:0">Los campos con * son obligatorios. Al enviar, el sistema puede pedirle una verificación para evitar mensajes automáticos.</p>
+   </form>
+
+   <aside class="pqr-side">
+    <div class="card"><h3>¿Qué tipo de solicitud elegir?</h3>
+     <div class="res"><span class="lamp" style="background:var(--teal)"></span><div><b>Petición</b><small>Solicitud de información, un trámite o un servicio.</small></div></div>
+     <div class="res"><span class="lamp" style="background:var(--warn,#F2B705)"></span><div><b>Queja</b><small>Inconformidad con la atención recibida.</small></div></div>
+     <div class="res"><span class="lamp" style="background:var(--coral)"></span><div><b>Reclamo</b><small>Inconformidad con el servicio o con el cobro.</small></div></div>
+     <div class="res"><span class="lamp" style="background:var(--lime)"></span><div><b>Sugerencia</b><small>Propuesta para mejorar el servicio.</small></div></div></div>
+    <div class="card"><h3>Proceso</h3>
+     <ol class="pqr-steps"><li>Diligencie el formulario y adjunte el soporte si lo tiene.</li><li>Reciba su número de radicado en pantalla.</li><li>La asociación revisa la solicitud y responde por teléfono o correo.</li></ol>
+     <p class="note" style="margin:0">Las solicitudes llegan al correo de la asociación; no se publican en este sitio.</p></div>
+   </aside>
+  </div>
+ </div>
+</section>
 </main>
 
 <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="m-card"><div class="m-head"><div><div class="eyebrow" id="mKick"></div><h3 id="mTitle"></h3></div><button id="mClose" aria-label="Cerrar">✕</button></div><div class="m-body" id="mBody"></div></div></div>
@@ -1004,7 +1093,7 @@ if(window.Chart){Chart.defaults.font.family='Inter';Chart.defaults.color='#5C6B6
 
 /* ================= SALAS / ROUTING ================= */
 const SALAS=[
- {id:'historia',n:'01',t:'Historia y territorio',d:'Fundación, línea de tiempo, fuentes de agua, sectores y comunidad.',ic:'🏞️',g:'linear-gradient(140deg,#0E7C7B,#0B3C49)',nw:1},
+ {id:'historia',n:'01',t:'Historia y territorio',d:'Fundación, línea de tiempo, fuentes de agua, sectores y comunidad.',ic:'🏞️',g:'linear-gradient(140deg,#0E7C7B,#0B3C49)'},
  {id:'sigdav',n:'02',t:'SIGDAV: el sistema',d:'Del registro manual a la alerta: flujo y variables.',ic:'⚙️',g:'linear-gradient(140deg,#639922,#2f5410)'},
  {id:'datos',n:'03',t:'Datos y mediciones',d:'Explorador de 296 mediciones, calendario y registros.',ic:'📊',g:'linear-gradient(140deg,#5DCAA5,#0E7C7B)'},
  {id:'semaforo',n:'04',t:'Semáforo normativo',d:'Simule una lectura y reciba la recomendación.',ic:'🚦',g:'linear-gradient(140deg,#e0a800,#9a6c00)'},
@@ -1012,7 +1101,8 @@ const SALAS=[
  {id:'tablero',n:'06',t:'Tablero Power BI',d:'Las nueve páginas del tablero SIGDAV.',ic:'🖥️',g:'linear-gradient(140deg,#14505d,#072A33)'},
  {id:'estacion',n:'07',t:'Estación 3D',d:'Prototipo conceptual de monitoreo automático.',ic:'🛰️',g:'linear-gradient(140deg,#7fb83f,#3d6a12)'},
  {id:'gestion',n:'08',t:'Gestión comercial',d:'Tablero Power BI: consumo, cartera y recaudo.',ic:'🧾',g:'linear-gradient(140deg,#A65A1F,#5e3110)'},
- {id:'equipo',n:'09',t:'Equipo y normativa',d:'Autores, difusión, normas y glosario.',ic:'📚',g:'linear-gradient(140deg,#2d4f80,#1b3156)'}
+ {id:'equipo',n:'09',t:'Equipo y normativa',d:'Autores, difusión, normas y glosario.',ic:'📚',g:'linear-gradient(140deg,#2d4f80,#1b3156)'},
+ {id:'pqr',n:'10',t:'Atención al usuario: PQR',d:'Radique peticiones, quejas, reclamos y sugerencias.',ic:'📨',g:'linear-gradient(140deg,#c2410c,#7c2d12)',nw:1}
 ];
 $('salasGrid').innerHTML='<h2 style="margin-top:40px">Módulos del observatorio</h2><div class="salas">'+SALAS.map(s=>`<button class="sala-card ${s.nw?'new':''}" style="background:${s.g}" onclick="go('${s.id}')"><span class="n">${s.n}</span><span class="ic" aria-hidden="true">${s.ic}</span><h3>${s.t}</h3><p>${s.d}</p><span class="go">ENTRAR →</span></button>`).join('')+'</div>';
 $('dock').innerHTML=`<button data-go="inicio"><i>⌂</i>Inicio</button>`+SALAS.map(s=>`<button data-go="${s.id}"><i>${s.ic}</i>${s.n}</button>`).join('');
@@ -1330,6 +1420,21 @@ PANE['g-recaudo']=()=>{
 
 INIT.equipo=()=>{const GL=[['Acueducto veredal','Acueducto comunitario rural.'],['Bocatoma','Punto donde se capta el agua de la fuente.'],['Gobernanza hídrica','Forma en que se toman decisiones y se gestiona el agua con información y participación.'],['IRCA','Índice de Riesgo de la Calidad del Agua para consumo humano (Res. 2115 de 2007).'],['NTU','Unidad nefelométrica de turbidez.'],['µS/cm','Microsiemens por centímetro, unidad de conductividad.'],['PTAP','Planta de tratamiento de agua potable.'],['PTAR','Planta de tratamiento de aguas residuales.'],['Sector hidráulico','Zona de la red que recibe agua en un mismo turno.']];
  $('glos').innerHTML=GL.map(g=>`<details class="card"><summary><b>${g[0]}</b></summary><p style="margin:.5em 0 0">${g[1]}</p></details>`).join('')};
+/* ================= MÓDULO 10 · PQR ================= */
+INIT.pqr=()=>{const f=$('pqrForm');
+ if(new URLSearchParams(location.search).get('pqr')==='ok'){let r='';try{r=sessionStorage.getItem('pqrRad')||''}catch(e){}
+  $('pqrOkRad').textContent=r||'enviado';$('pqrOk').hidden=false;f.reset();history.replaceState(null,'',location.pathname+'#/pqr')}
+ const err=m=>{$('pqrErr').textContent=m;$('pqrErr').hidden=!m};
+ $('pqrFile').onchange=e=>{const x=e.target.files[0];if(x&&x.size>5*1024*1024){err('El archivo supera 5 MB. Adjunte una foto o un PDF más liviano.');e.target.value=''}else err('')};
+ f.onsubmit=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');
+  const rad='PQR-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  const tipo=(f.querySelector('input[name=Tipo]:checked')||{}).value||'Solicitud';
+  $('pqrRad').value=rad;$('pqrFecha').value=d.toLocaleString('es-CO');
+  $('pqrSubject').value=tipo+' '+rad+' · '+f.Sector.value+' · Observatorio Tierra Grata';
+  $('pqrNext').value=location.origin+location.pathname+'?pqr=ok#/pqr';
+  try{sessionStorage.setItem('pqrRad',rad)}catch(e){}
+  $('pqrBtn').disabled=true;$('pqrBtn').textContent='Enviando…';return true};
+};
 </script>
 
 <script>
